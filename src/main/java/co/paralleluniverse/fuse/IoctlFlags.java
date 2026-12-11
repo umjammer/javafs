@@ -11,7 +11,6 @@ final class IoctlFlags {
     public static final int _IOC_READ = 2;
     public static final int _IOC_WRITE = 1;
 
-
     // macros
     public static final int _IOC_SIZEBITS = 14;
     public static final int _IOC_TYPEBITS = 8;

@@ -9,10 +9,12 @@ import jnr.ffi.Pointer;
 import jnr.ffi.annotations.Delegate;
 import jnr.ffi.types.off_t;
 
+
 /**
  * A class which provides functionality to pass filenames back to FUSE as part of a readdir() call.
  */
 final class DirectoryFillerImpl implements DirectoryFiller {
+
     private static final String currentDirectory = ".";
     private static final String parentDirectory = "..";
     private final Pointer buf;

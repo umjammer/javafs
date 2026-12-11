@@ -10,7 +10,9 @@ import java.nio.file.attribute.UserPrincipalLookupService;
 import java.nio.file.spi.FileSystemProvider;
 import java.util.Set;
 
+
 public abstract class FileSystemAdapter extends FileSystem {
+
     private final FileSystem fs;
     private final FileSystemProvider fsp;
 
@@ -23,9 +25,11 @@ public abstract class FileSystemAdapter extends FileSystem {
 //        this.fs = fs;
 //        this.fsp = wrapFileSystemProvider(fs.provider());
 //    }
+//
 //    protected FileSystemProvider wrapFileSystemProvider(FileSystemProvider fsp) {
 //        return fsp;
 //    }
+
     @Override
     public String toString() {
         return fs.toString();

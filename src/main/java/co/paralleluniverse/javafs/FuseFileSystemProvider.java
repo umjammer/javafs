@@ -63,7 +63,9 @@ import co.paralleluniverse.fuse.XattrListFiller;
 import jnr.constants.platform.Errno;
 import jnr.ffi.Pointer;
 
+
 class FuseFileSystemProvider extends FuseFilesystem {
+
     private final FileSystemProvider fsp;
     private final FileSystem fs;
     private final ConcurrentMap<Long, Object> openFiles = new ConcurrentHashMap<>();

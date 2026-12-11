@@ -5,21 +5,35 @@ import jnr.ffi.Runtime;
 import jnr.ffi.StructLayout;
 
 public class StructStat {
+
     private static final class Layout extends StructLayout {
-        public final dev_t st_dev;     // Device.
-        public final ino_t st_ino;     // File serial number.
-        public final mode_t st_mode;   // File mode.
-        public final nlink_t st_nlink; // Link count.
-        public final uid_t st_uid;     // User ID of the file's owner.
-        public final gid_t st_gid;     // Group ID of the file's group.
-        public final dev_t st_rdev;    // 
-        public final StructTimespec.Layout st_atime; // Time of last access.
-        public final StructTimespec.Layout st_mtime; // Time of last modification.
-        public final StructTimespec.Layout st_ctime; // Time of last status change.
+        /** Device. */
+        public final dev_t st_dev;
+        /** File serial number. */
+        public final ino_t st_ino;
+        /** File mode. */
+        public final mode_t st_mode;
+        /** Link count. */
+        public final nlink_t st_nlink;
+        /** User ID of the file's owner. */
+        public final uid_t st_uid;
+        /** Group ID of the file's group. */
+        public final gid_t st_gid;
+        /** */
+        public final dev_t st_rdev;
+        /** Time of last access. */
+        public final StructTimespec.Layout st_atime;
+        /** Time of last modification. */
+        public final StructTimespec.Layout st_mtime;
+        /** Time of last status change. */
+        public final StructTimespec.Layout st_ctime;
         public final StructTimespec.Layout st_birthtime;
-        public final off_t st_size;        // Size of file, in bytes.
-        public final blkcnt_t st_blocks;   // Number 512-byte blocks allocated.
-        public final blksize_t st_blksize; // Optimal block size for I/O.
+        /** Size of file, in bytes. */
+        public final off_t st_size;
+        /** Number 512-byte blocks allocated. */
+        public final blkcnt_t st_blocks;
+        /** Optimal block size for I/O. */
+        public final blksize_t st_blksize;
         public final int32_t st_gen;
         public final int32_t st_lspare;
         public final int64_t st_qspare;
@@ -139,7 +153,6 @@ public class StructStat {
                     throw new AssertionError();
             }
         }
-
     }
 
     private static final Layout layout = new Layout(Runtime.getSystemRuntime());

@@ -16,6 +16,7 @@ import jnr.ffi.types.uid_t;
 import static co.paralleluniverse.fuse.JNRUtil.toByteBuffer;
 import co.paralleluniverse.fuse.StructFuseOperationsIfaces.*;
 
+
 class Filesystem implements
         _readlink, _mknod, _mkdir, _unlink, _rmdir, _symlink, _rename, _link, _chmod, _chown, _truncate,
         _open, _read, _write, _flush, _release, _fsync, _statfs, _lock, _getattr, _fgetattr,
@@ -25,6 +26,7 @@ class Filesystem implements
         _opendir, _readdir, _releasedir, _fsyncdir,
         _init, _destroy, _access, _create, _ftruncate, _utimens, _bmap,
         _ioctl, _poll, _write_buf, _read_buf, _flock, _fallocate {
+
     private final FuseFilesystem fs;
 
     public Filesystem(FuseFilesystem fs) {

@@ -5,8 +5,11 @@ import jnr.ffi.Runtime;
 import jnr.ffi.StructLayout;
 import jnr.ffi.TypeAlias;
 
+
 class StructFuseConnInfo {
+
     static final class Layout extends StructLayout {
+
         Layout(Runtime runtime) {
             super(runtime);
         }

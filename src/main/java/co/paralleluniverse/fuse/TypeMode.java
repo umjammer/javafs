@@ -1,6 +1,7 @@
 package co.paralleluniverse.fuse;
 
 public class TypeMode {
+
     public static final int S_IFIFO = 0010000;  // named pipe (fifo)
     public static final int S_IFCHR = 0020000;  // character special
     public static final int S_IFDIR = 0040000;  // directory

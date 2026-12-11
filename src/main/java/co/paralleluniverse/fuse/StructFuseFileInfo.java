@@ -4,7 +4,9 @@ import jnr.ffi.Pointer;
 import jnr.ffi.Runtime;
 import jnr.ffi.StructLayout;
 
+
 public class StructFuseFileInfo {
+
     private static final class Layout extends StructLayout {
 
         private Layout(Runtime runtime) {
@@ -13,7 +15,7 @@ public class StructFuseFileInfo {
 
         public final Signed32 flags = new Signed32();
         public final SignedLong fh_old = new SignedLong();
-        public final Signed32 writepage = new Signed32();
+        public final Signed32 writePage = new Signed32();
         public final Signed32 flags_bitfield = new Signed32();
         public final Unsigned64 fh = new Unsigned64();
         public final Unsigned64 lock_owner = new Unsigned64();
@@ -35,9 +37,10 @@ public class StructFuseFileInfo {
         return JNRUtil.toString(layout, p);
     }
 
-//    FuseFileInfo(final FuseFileInfo fileinfo) {
-//        this(null, fileinfo);
+//    FuseFileInfo(final FuseFileInfo fileInfo) {
+//        this(null, fileInfo);
 //    }
+
     public final boolean append() {
         return (layout.flags.intValue(p) & O_APPEND) != 0;
     }
@@ -183,11 +186,11 @@ public class StructFuseFileInfo {
     }
 
     public final boolean writepage() {
-        return layout.writepage.get(p) != 0;
+        return layout.writePage.get(p) != 0;
     }
 
     public final StructFuseFileInfo writepage(boolean writepage) {
-        layout.writepage.set(p, writepage ? 1 : 0);
+        layout.writePage.set(p, writepage ? 1 : 0);
         return this;
     }
 

@@ -4,14 +4,18 @@ import jnr.ffi.Pointer;
 import jnr.ffi.Runtime;
 import jnr.ffi.StructLayout;
 
+
 public final class StructTimeBuffer {
+
     static final class Layout extends StructLayout {
+
         Layout(Runtime runtime) {
             super(runtime);
         }
         public final StructTimespec.Layout actime = inner(new StructTimespec.Layout(getRuntime()));
         public final StructTimespec.Layout modtime = inner(new StructTimespec.Layout(getRuntime()));
     }
+
     static final Layout layout = new Layout(Runtime.getSystemRuntime());
 
     private final Pointer p;

@@ -8,6 +8,7 @@ package co.paralleluniverse.fuse;
  * @since 05.06.15
  */
 final class XAttrConstants {
+
     /** set value, fail if attr already exists.  */
     public static final int XATTR_CREATE = 1;
     /** set value, fail if attr does not exist.  */

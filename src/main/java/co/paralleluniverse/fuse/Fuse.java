@@ -26,6 +26,7 @@ public final class Fuse {
     private static final Logger logger = getLogger(Fuse.class.getName());
 
     private static final class MountThread extends Thread {
+
         private Integer result = null;
         private final String[] args;
         private final StructFuseOperations operations;

@@ -10,6 +10,7 @@ import jnr.ffi.Pointer;
 
 
 final class LoggedFuseFilesystem extends FuseFilesystem {
+
     private interface LoggedMethod<T> {
         T invoke();
     }
@@ -307,5 +308,4 @@ final class LoggedFuseFilesystem extends FuseFilesystem {
     protected int fallocate(String path, int mode, long off, long length, StructFuseFileInfo fi) {
         return log("fallocate", 0, () -> filesystem.fallocate(path, mode, off, length, fi), path, mode, off, length, fi);
     }
-
 }

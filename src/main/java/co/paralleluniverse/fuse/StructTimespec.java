@@ -4,14 +4,18 @@ import jnr.ffi.Pointer;
 import jnr.ffi.Runtime;
 import jnr.ffi.StructLayout;
 
+
 final class StructTimespec {
+
     static final class Layout extends StructLayout {
+
         Layout(Runtime runtime) {
             super(runtime);
         }
         public final SignedLong tv_sec = new SignedLong();
         public final SignedLong tv_nsec = new SignedLong();
     }
+
     static final Layout layout = new Layout(Runtime.getSystemRuntime());
 
     private final Pointer p;

@@ -1,9 +1,11 @@
 package co.paralleluniverse.fuse;
 
+
 /**
  * Base interface for the transfer-object for the readdir() call.
  */
 public interface DirectoryFiller {
+
     /**
      * Pass the given files to the FUSE interfaces.
      *

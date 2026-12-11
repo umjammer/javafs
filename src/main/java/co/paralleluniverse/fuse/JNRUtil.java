@@ -6,7 +6,9 @@ import java.nio.ByteBuffer;
 import jnr.ffi.Pointer;
 import jnr.ffi.StructLayout;
 
+
 final class JNRUtil {
+
     public static ByteBuffer toByteBuffer(Pointer pointer, long capacity) {
         if (capacity > Integer.MAX_VALUE)
             throw new IllegalArgumentException("Capacity too big: " + capacity);

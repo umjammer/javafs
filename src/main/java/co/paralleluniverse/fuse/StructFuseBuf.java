@@ -4,6 +4,7 @@ import jnr.ffi.Pointer;
 import jnr.ffi.StructLayout;
 import jnr.ffi.Runtime;
 
+
 /**
  * Single data buffer
  * <p>
@@ -11,7 +12,9 @@ import jnr.ffi.Runtime;
  * be supplied as a memory pointer or as a file descriptor
  */
 class StructFuseBuf {
+
     static final class Layout extends StructLayout {
+
         /**
          * Size of data in bytes
          */
@@ -47,6 +50,7 @@ class StructFuseBuf {
             super(runtime);
         }
     }
+
     static final Layout layout = new Layout(Runtime.getSystemRuntime());
 
     private final Pointer p;
