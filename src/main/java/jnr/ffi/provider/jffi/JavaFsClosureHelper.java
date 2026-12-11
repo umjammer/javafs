@@ -21,6 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
+
 package jnr.ffi.provider.jffi;
 
 import java.lang.reflect.AccessibleObject;
@@ -35,7 +36,9 @@ import jnr.ffi.mapper.FromNativeContext;
 import jnr.ffi.mapper.FromNativeConverter;
 import jnr.ffi.provider.ClosureManager;
 
+
 public class JavaFsClosureHelper {
+
     public static JavaFsClosureHelper getInstance() {
         return SingletonHolder.INSTANCE;
     }

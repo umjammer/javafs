@@ -15,11 +15,17 @@ import jnr.ffi.Runtime;
  * @since 02.06.15
  */
 public class StructFuseBufvec {
+
     private static final class Layout extends StructLayout {
-        public final size_t count = new size_t(); // Number of buffers in the array
-        public final size_t idx = new size_t(); // Index of current buffer within the array
-        public final size_t off = new size_t(); // Current offset within the current buffer
-        public final StructFuseBuf.Layout buf = inner(StructFuseBuf.layout); // Array of buffers
+
+        /** Number of buffers in the array */
+        public final size_t count = new size_t();
+        /** Index of current buffer within the array */
+        public final size_t idx = new size_t();
+        /** Current offset within the current buffer */
+        public final size_t off = new size_t();
+        /** Array of buffers */
+        public final StructFuseBuf.Layout buf = inner(StructFuseBuf.layout);
 
         private Layout(Runtime runtime) {
             super(runtime);

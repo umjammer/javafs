@@ -2,6 +2,7 @@ package co.paralleluniverse.fuse;
 
 import jnr.ffi.util.EnumMapper;
 
+
 /**
  * Buffer flags
  *
@@ -9,6 +10,7 @@ import jnr.ffi.util.EnumMapper;
  * @since 02.06.15
  */
 enum FuseBufFlags implements EnumMapper.IntegerEnum {
+
     /**
      * Buffer contains a file descriptor
      * <p>

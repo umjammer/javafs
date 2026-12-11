@@ -9,7 +9,9 @@ import co.paralleluniverse.fuse.LibFuse.LibMacFuseProbe;
 
 import jnr.ffi.Platform.CPU;
 
+
 final class Platform {
+
     public enum PlatformEnum {
         LINUX_X86_64, LINUX_I686, LINUX_PPC, MAC, MAC_MACFUSE, FREEBSD, LINUX_ARM
     }

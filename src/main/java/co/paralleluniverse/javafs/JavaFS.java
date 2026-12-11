@@ -7,6 +7,7 @@ import java.util.Map;
 
 import co.paralleluniverse.fuse.Fuse;
 
+
 /**
  * Mounts Java {@link FileSystem}s as a FUSE filesystems.
  *

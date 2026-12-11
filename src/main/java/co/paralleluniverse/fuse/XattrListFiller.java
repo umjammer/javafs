@@ -5,7 +5,9 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 
+
 public final class XattrListFiller {
+
     private final ByteBuffer buffer;
     private final long maxSize;
     private long currentSize = 0;

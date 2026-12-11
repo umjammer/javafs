@@ -4,30 +4,48 @@ import jnr.ffi.Pointer;
 import jnr.ffi.Runtime;
 import jnr.ffi.StructLayout;
 
+
 public class StructFlock {
+
     public static final int CMD_GETLK = 5;
     public static final int CMD_SETLK = 6;
-    public static final int CMD_SETLKW = 7; // set lock write
+    /** set lock write */
+    public static final int CMD_SETLKW = 7;
 
-    public static final int LOCK_SH = 1;  // Shared lock.
-    public static final int LOCK_EX = 2;  // Exclusive lock.
-    public static final int LOCK_UN = 8;  // Unlock.
+    /** Shared lock. */
+    public static final int LOCK_SH = 1;
+    /** Exclusive lock. */
+    public static final int LOCK_EX = 2;
+    /** Unlock. */
+    public static final int LOCK_UN = 8;
 
     // lock types
-    public static final int F_RDLCK = 0;  // Read lock.
-    public static final int F_WRLCK = 1;  // Write lock
-    public static final int F_UNLCK = 2;  // Remove lock
+    /** Read lock */
+    public static final int F_RDLCK = 0;
+    /** Write lock */
+    public static final int F_WRLCK = 1;
+    /** Remove lock */
+    public static final int F_UNLCK = 2;
 
-    public static final int SEEK_SET = 0; // Offset is calculated from the start of the file.
-    public static final int SEEK_CUR = 1; // Offset is calculated from the current position in the file.
-    public static final int SEEK_END = 2; // Offset is calculated from the end of the file.
+    /** Offset is calculated from the start of the file. */
+    public static final int SEEK_SET = 0;
+    /** Offset is calculated from the current position in the file. */
+    public static final int SEEK_CUR = 1;
+    /** Offset is calculated from the end of the file. */
+    public static final int SEEK_END = 2;
 
     private static final class Layout extends StructLayout {
-        public final int16_t l_type;   // Type of lock: F_RDLCK, F_WRLCK, or F_UNLCK.
-        public final int16_t l_whence; // Where `l_start' is relative to (like `lseek') -- SEEK_SET/CUR/END
-        public final off_t l_start;    // Offset where the lock begins.
-        public final off_t l_len;      // Size of the locked area; zero means until EOF.
-        public final pid_t l_pid;      // Process holding the lock
+
+        /** Type of lock: F_RDLCK, F_WRLCK, or F_UNLCK. */
+        public final int16_t l_type;
+        /** Where `l_start' is relative to (like `lseek') -- SEEK_SET/CUR/END */
+        public final int16_t l_whence;
+        /** Offset where the lock begins. */
+        public final off_t l_start;
+        /** Size of the locked area; zero means until EOF. */
+        public final off_t l_len;
+        /** Process holding the lock */
+        public final pid_t l_pid;
         public final int32_t l_sysid;
 
         private Layout(Runtime runtime) {

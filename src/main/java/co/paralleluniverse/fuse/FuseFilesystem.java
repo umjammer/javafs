@@ -192,7 +192,8 @@ public abstract class FuseFilesystem {
         }
     }
 
-    ////////////////////////////////
+    ////
+
     /**
      * Get file attributes.
      *

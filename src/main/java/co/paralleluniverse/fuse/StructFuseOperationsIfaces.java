@@ -12,7 +12,9 @@ import jnr.ffi.types.size_t;
 import jnr.ffi.types.u_int32_t;
 import jnr.ffi.types.uid_t;
 
+
 final class StructFuseOperationsIfaces {
+
     public interface _init       { @Delegate void _init(Pointer conn); }
     public interface _destroy    { @Delegate void _destroy(); }
     public interface _readlink   { @Delegate int _readlink(String path, Pointer buffer, @size_t long size); }

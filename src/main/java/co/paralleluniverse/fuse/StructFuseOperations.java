@@ -5,7 +5,9 @@ import jnr.ffi.Struct;
 import co.paralleluniverse.fuse.StructFuseOperationsIfaces.*;
 import static jnr.ffi.provider.jffi.JavaFsClosureHelper.toNative;
 
+
 class StructFuseOperations extends Struct {
+
     private final Function<_getattr> getattr = function(_getattr.class);
     private final Function<_readlink> readlink = function(_readlink.class);
     private final Pointer getdir = new Pointer();
@@ -44,6 +46,7 @@ class StructFuseOperations extends Struct {
     private final Function<_lock> lock = function(_lock.class);
     private final Function<_utimens> utimens = function(_utimens.class);
     private final Function<_bmap> bmap = function(_bmap.class);
+
     /**
      * Flag indicating that the filesystem can accept a NULL path
      * as the first argument for the following operations:
@@ -55,6 +58,7 @@ class StructFuseOperations extends Struct {
      * unlinked files even if "-ohard_remove" option was specified.
      */
     private final Padding flag_nullpath_ok = new Padding(NativeType.UCHAR, 1);
+
     /**
      * Flag indicating that the path need not be calculated for
      * the following operations:
@@ -63,20 +67,23 @@ class StructFuseOperations extends Struct {
      * fsyncdir, ftruncate, fgetattr, lock, ioctl and poll
      *
      * Closely related to flag_nullpath_ok, but if this flag is
-     * set then the path will not be calculaged even if the file
+     * set then the path will not be calculated even if the file
      * wasn't unlinked.  However the path can still be non-NULL if
      * it needs to be calculated for some other reason.
      */
     private final Padding flag_nopath = new Padding(NativeType.UCHAR, 1);
+
     /**
      * Flag indicating that the filesystem accepts special
      * UTIME_NOW and UTIME_OMIT values in its utimens operation.
      */
     private final Padding flag_utime_omit_ok = new Padding(NativeType.UCHAR, 1);
+
     /**
      * Reserved flags, don't set
      */
     private final Padding flag_reserved = new Padding(NativeType.UCHAR, 1);
+
     private final Function<_ioctl> ioctl = function(_ioctl.class);
     private final Function<_poll> poll = function(_poll.class);
     private final Pointer write_buf = new Pointer();

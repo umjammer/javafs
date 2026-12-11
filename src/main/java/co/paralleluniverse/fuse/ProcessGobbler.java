@@ -5,11 +5,14 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 
+
 /**
  * Run a process, grab all from stdout, return that.
  */
 final class ProcessGobbler {
+
     private static final class Gobbler extends Thread {
+
         private final InputStream stream;
         private String contents = null;
         private boolean failed = false;

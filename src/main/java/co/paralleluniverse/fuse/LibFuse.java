@@ -4,7 +4,9 @@ import jnr.ffi.Pointer;
 import jnr.ffi.types.size_t;
 import jnr.ffi.types.ssize_t;
 
+
 public interface LibFuse {
+
     interface LibFuseProbe {
     }
 

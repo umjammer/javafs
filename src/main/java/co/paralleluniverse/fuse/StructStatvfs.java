@@ -1,37 +1,62 @@
 package co.paralleluniverse.fuse;
 
+import jnr.ffi.Platform.CPU;
 import jnr.ffi.Pointer;
 import jnr.ffi.Runtime;
 import jnr.ffi.StructLayout;
-import jnr.ffi.Platform.CPU;
+
 
 public class StructStatvfs {
-    /* Definitions for the flag in `f_flag'.*/
-    public static final int ST_RDONLY = 1;       // Mount read-only.
-    public static final int ST_NOSUID = 2;       // Ignore suid and sgid bits.
-    public static final int ST_NODEV = 4;        // Disallow access to device special files.
-    public static final int ST_NOEXEC = 8;   // Disallow program execution.
-    public static final int ST_SYNCHRONOUS = 16; // Writes are synced at once.
-    public static final int ST_MANDLOCK = 64;    // Allow mandatory locks on an FS.
-    public static final int ST_WRITE = 128;      // Write on file/directory/symlink.
-    public static final int ST_APPEND = 256;     // Append-only file.
-    public static final int ST_IMMUTABLE = 512;  // Immutable file.
-    public static final int ST_NOATIME = 1024;   // Do not update access times.
-    public static final int ST_NODIRATIME = 2048;// Do not update directory access times.
-    public static final int ST_RELATIME = 4096;  // Update atime relative to mtime/ctime.
+
+    // Definitions for the flag in `f_flag'.
+    /** Mount read-only. */
+    public static final int ST_RDONLY = 1;
+    /** Ignore suid and sgid bits. */
+    public static final int ST_NOSUID = 2;
+    /** Disallow access to device special files. */
+    public static final int ST_NODEV = 4;
+    /** Disallow program execution. */
+    public static final int ST_NOEXEC = 8;
+    /** Writes are synced at once. */
+    public static final int ST_SYNCHRONOUS = 16;
+    /** Allow mandatory locks on an FS. */
+    public static final int ST_MANDLOCK = 64;
+    /** Write on file/directory/symlink. */
+    public static final int ST_WRITE = 128;
+    /** Append-only file. */
+    public static final int ST_APPEND = 256;
+    /** Immutable file. */
+    public static final int ST_IMMUTABLE = 512;
+    /** Do not update access times. */
+    public static final int ST_NOATIME = 1024;
+    /** Do not update directory access times. */
+    public static final int ST_NODIRATIME = 2048;
+    /** Update atime relative to mtime/ctime. */
+    public static final int ST_RELATIME = 4096;
 
     private static final class Layout extends StructLayout {
-        public final SignedLong f_bsize;  // file system block size
-        public final SignedLong f_frsize; // fragment size
-        public final blkcnt_t f_blocks;   // size of fs in f_frsize units
-        public final blkcnt_t f_bfree;    // # free blocks
-        public final blkcnt_t f_bavail;   // # free blocks for non-root
-        public final fsfilcnt_t f_files;  // # inodes
-        public final fsfilcnt_t f_ffree;  // # free inodes
-        public final fsfilcnt_t f_favail; // # free inodes for non-root
+
+        /** file system block size */
+        public final SignedLong f_bsize;
+        /** fragment size */
+        public final SignedLong f_frsize;
+        /** size of fs in f_frsize units */
+        public final blkcnt_t f_blocks;
+        /** # free blocks */
+        public final blkcnt_t f_bfree;
+        /** # free blocks for non-root */
+        public final blkcnt_t f_bavail;
+        /** # inodes */
+        public final fsfilcnt_t f_files;
+        /** # free inodes */
+        public final fsfilcnt_t f_ffree;
+        /** # free inodes for non-root */
+        public final fsfilcnt_t f_favail;
         public final Signed32 f_unused;
-        public final UnsignedLong f_flag;   // mount flags
-        public final UnsignedLong f_namemax;// maximum filename length
+        /** mount flags */
+        public final UnsignedLong f_flag;
+        /** maximum filename length */
+        public final UnsignedLong f_namemax;
         public final Signed32[] __f_spare;
 
         private Layout(Runtime runtime) {

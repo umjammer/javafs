@@ -1,6 +1,8 @@
 package co.paralleluniverse.fuse;
 
+
 final class ErrorCodes {
+
     private static final class ErrorCodesBSD implements IErrorCodes {
         @Override public int E2BIG()         { return 7; }
         @Override public int EACCES()        { return 13; }
@@ -102,8 +104,6 @@ final class ErrorCodes {
         @Override public Integer ENOSR()        { return null; }
         @Override public Integer ENOSTR()       { return null; }
         @Override public Integer ENOTCAPABLE()  { return 93; }
-
-
 
         @Override
         public int ENOTDIR() {

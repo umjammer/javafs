@@ -4,6 +4,7 @@ import jnr.ffi.Pointer;
 import jnr.ffi.StructLayout;
 import jnr.ffi.Runtime;
 
+
 /**
  * @see "fuse_lowlevel.c"
  *
@@ -19,6 +20,7 @@ import jnr.ffi.Runtime;
  * @since 02.06.15
  */
 public class StructFusePollHandle {
+
     private static final class Layout extends StructLayout {
         public final Unsigned64 kh = new Unsigned64();
         // TODO struct fuse_chan *ch;

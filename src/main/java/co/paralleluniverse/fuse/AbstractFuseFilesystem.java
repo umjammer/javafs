@@ -5,11 +5,13 @@ import java.nio.file.Path;
 import jnr.constants.platform.Errno;
 import jnr.ffi.Pointer;
 
+
 /**
  * An adapter that tries to put sane defaults for default return values. Will silently pretend that most non-critical operations
  * have succeeded, but return ENOSYS on non-implemented important operations.
  */
 public abstract class AbstractFuseFilesystem extends FuseFilesystem {
+
     @Override
     protected String getName() {
         return null;
@@ -235,5 +237,4 @@ public abstract class AbstractFuseFilesystem extends FuseFilesystem {
     public int fallocate(String path, int mode, long off, long length, StructFuseFileInfo fi) {
         return -ErrorCodes.ENOSYS();
     }
-
 }

@@ -3,7 +3,9 @@ package co.paralleluniverse.fuse;
 import java.nio.ByteBuffer;
 import java.util.Arrays;
 
+
 public final class XattrFiller {
+
     private final ByteBuffer buffer;
     private final long maxSize;
     private final int position;
